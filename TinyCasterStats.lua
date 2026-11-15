@@ -234,13 +234,22 @@ function TinyCasterStats:SetFrameVisible()
 
 end
 
+-- "none" is only our own option value, the client rejects it as a font flag
+function TinyCasterStats:GetFontFlags()
+    local effect = self.db.char.FontEffect
+    if effect == "none" then
+        return ""
+    end
+    return effect
+end
+
 function TinyCasterStats:InitializeFrame()
     self.frame:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", self.db.char.xPosition, self.db.char.yPosition)
     local font = media:Fetch("font", self.db.char.Font)
     for k, fontObject in pairs(self.strings) do
         fontObject:SetFontObject(GameFontNormal)
-        if not fontObject:SetFont(font, self.db.char.Size, self.db.char.FontEffect) then
-            fontObject:SetFont("Fonts\\FRIZQT__.TTF", self.db.char.Size, self.db.char.FontEffect)
+        if not fontObject:SetFont(font, self.db.char.Size, self:GetFontFlags()) then
+            fontObject:SetFont("Fonts\\FRIZQT__.TTF", self.db.char.Size, self:GetFontFlags())
         end
         fontObject:SetJustifyH("LEFT")
         fontObject:SetJustifyV("MIDDLE")
