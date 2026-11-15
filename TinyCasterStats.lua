@@ -175,6 +175,9 @@ function TinyCasterStats:SetStringColors()
 end
 
 function TinyCasterStats:SetTextAnchors()
+    for _, fontString in pairs(self.strings) do
+        fontString:ClearAllPoints()
+    end
     local offsetX, offsetY = 3, 0
     if (not self.db.char.Style.vertical) then
         self.strings.spString:SetPoint("TOPLEFT", self.frame,"TOPLEFT", offsetX, offsetY)
@@ -227,8 +230,10 @@ end
 function TinyCasterStats:SetFrameVisible()
 
     if self.db.char.FrameHide then
+        self.frame:ClearAllPoints()
         self.frame:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", -1000, -1000)
     else
+        self.frame:ClearAllPoints()
         self.frame:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", self.db.char.xPosition, self.db.char.yPosition)
     end
 
@@ -244,6 +249,7 @@ function TinyCasterStats:GetFontFlags()
 end
 
 function TinyCasterStats:InitializeFrame()
+    self.frame:ClearAllPoints()
     self.frame:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", self.db.char.xPosition, self.db.char.yPosition)
     local font = media:Fetch("font", self.db.char.Font)
     for k, fontObject in pairs(self.strings) do
