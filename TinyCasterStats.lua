@@ -134,27 +134,27 @@ TinyCasterStats.defaults = {
     }
 }
 
-TinyCasterStats.tcsframe = CreateFrame("Frame",AddonName.."Frame",UIParent, "BackdropTemplate")
-TinyCasterStats.tcsframe:SetWidth(100)
-TinyCasterStats.tcsframe:SetHeight(15)
-TinyCasterStats.tcsframe:SetFrameStrata("BACKGROUND")
-TinyCasterStats.tcsframe:EnableMouse(true)
-TinyCasterStats.tcsframe:RegisterForDrag("LeftButton")
+TinyCasterStats.frame = CreateFrame("Frame",AddonName.."Frame",UIParent, "BackdropTemplate")
+TinyCasterStats.frame:SetWidth(100)
+TinyCasterStats.frame:SetHeight(15)
+TinyCasterStats.frame:SetFrameStrata("BACKGROUND")
+TinyCasterStats.frame:EnableMouse(true)
+TinyCasterStats.frame:RegisterForDrag("LeftButton")
 
 TinyCasterStats.strings = {
-    spString = TinyCasterStats.tcsframe:CreateFontString(),
-    critString = TinyCasterStats.tcsframe:CreateFontString(),
-    hasteString = TinyCasterStats.tcsframe:CreateFontString(),
-    masteryString = TinyCasterStats.tcsframe:CreateFontString(),
-    mp5String = TinyCasterStats.tcsframe:CreateFontString(),
-    versatilityString = TinyCasterStats.tcsframe:CreateFontString(),
+    spString = TinyCasterStats.frame:CreateFontString(),
+    critString = TinyCasterStats.frame:CreateFontString(),
+    hasteString = TinyCasterStats.frame:CreateFontString(),
+    masteryString = TinyCasterStats.frame:CreateFontString(),
+    mp5String = TinyCasterStats.frame:CreateFontString(),
+    versatilityString = TinyCasterStats.frame:CreateFontString(),
 
-    spRecordString = TinyCasterStats.tcsframe:CreateFontString(),
-    critRecordString = TinyCasterStats.tcsframe:CreateFontString(),
-    hasteRecordString = TinyCasterStats.tcsframe:CreateFontString(),
-    masteryRecordString = TinyCasterStats.tcsframe:CreateFontString(),
-    mp5RecordString = TinyCasterStats.tcsframe:CreateFontString(),
-    versatilityRecordString = TinyCasterStats.tcsframe:CreateFontString()
+    spRecordString = TinyCasterStats.frame:CreateFontString(),
+    critRecordString = TinyCasterStats.frame:CreateFontString(),
+    hasteRecordString = TinyCasterStats.frame:CreateFontString(),
+    masteryRecordString = TinyCasterStats.frame:CreateFontString(),
+    mp5RecordString = TinyCasterStats.frame:CreateFontString(),
+    versatilityRecordString = TinyCasterStats.frame:CreateFontString()
 }
 
 function TinyCasterStats:SetStringColors()
@@ -177,7 +177,7 @@ end
 function TinyCasterStats:SetTextAnchors()
     local offsetX, offsetY = 3, 0
     if (not self.db.char.Style.vertical) then
-        self.strings.spString:SetPoint("TOPLEFT", self.tcsframe,"TOPLEFT", offsetX, offsetY)
+        self.strings.spString:SetPoint("TOPLEFT", self.frame,"TOPLEFT", offsetX, offsetY)
         self.strings.hasteString:SetPoint("TOPLEFT", self.strings.spString, "TOPRIGHT", offsetX, offsetY)
         self.strings.mp5String:SetPoint("TOPLEFT", self.strings.hasteString, "TOPRIGHT", offsetX, offsetY)
         self.strings.critString:SetPoint("TOPLEFT", self.strings.mp5String, "TOPRIGHT", offsetX, offsetY)
@@ -191,7 +191,7 @@ function TinyCasterStats:SetTextAnchors()
         self.strings.masteryRecordString:SetPoint("TOPLEFT", self.strings.critRecordString, "TOPRIGHT", offsetX, offsetY)
         self.strings.versatilityRecordString:SetPoint("TOPLEFT", self.strings.masteryRecordString, "TOPRIGHT", offsetX, offsetY)
     else
-        self.strings.spString:SetPoint("TOPLEFT", self.tcsframe,"TOPLEFT", offsetX, offsetY)
+        self.strings.spString:SetPoint("TOPLEFT", self.frame,"TOPLEFT", offsetX, offsetY)
         self.strings.hasteString:SetPoint("TOPLEFT", self.strings.spString, "BOTTOMLEFT")
         self.strings.mp5String:SetPoint("TOPLEFT", self.strings.hasteString, "BOTTOMLEFT")
         self.strings.critString:SetPoint("TOPLEFT", self.strings.mp5String, "BOTTOMLEFT")
@@ -210,32 +210,32 @@ end
 
 function TinyCasterStats:SetDragScript()
     if self.db.char.FrameLocked then
-        self.tcsframe:SetMovable(false)
+        self.frame:SetMovable(false)
         fixed = "|cffFF0000"..L["Text is fixed. Uncheck Lock Frame in the options to move!"].."|r"
-        self.tcsframe:SetScript("OnDragStart", function() DEFAULT_CHAT_FRAME:AddMessage(fixed) end)
-        self.tcsframe:SetScript("OnEnter", nil)
-        self.tcsframe:SetScript("OnLeave", nil)
+        self.frame:SetScript("OnDragStart", function() DEFAULT_CHAT_FRAME:AddMessage(fixed) end)
+        self.frame:SetScript("OnEnter", nil)
+        self.frame:SetScript("OnLeave", nil)
     else
-        self.tcsframe:SetMovable(true)
-        self.tcsframe:SetScript("OnDragStart", function() self.tcsframe:StartMoving() end)
-        self.tcsframe:SetScript("OnDragStop", function() self.tcsframe:StopMovingOrSizing() self.db.char.xPosition = self.tcsframe:GetLeft() self.db.char.yPosition = self.tcsframe:GetBottom() end)
-        self.tcsframe:SetScript("OnEnter", function() self.tcsframe:SetBackdrop(backdrop) end)
-        self.tcsframe:SetScript("OnLeave", function() self.tcsframe:SetBackdrop(nil) end)
+        self.frame:SetMovable(true)
+        self.frame:SetScript("OnDragStart", function() self.frame:StartMoving() end)
+        self.frame:SetScript("OnDragStop", function() self.frame:StopMovingOrSizing() self.db.char.xPosition = self.frame:GetLeft() self.db.char.yPosition = self.frame:GetBottom() end)
+        self.frame:SetScript("OnEnter", function() self.frame:SetBackdrop(backdrop) end)
+        self.frame:SetScript("OnLeave", function() self.frame:SetBackdrop(nil) end)
     end
 end
 
 function TinyCasterStats:SetFrameVisible()
 
     if self.db.char.FrameHide then
-        self.tcsframe:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", -1000, -1000)
+        self.frame:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", -1000, -1000)
     else
-        self.tcsframe:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", self.db.char.xPosition, self.db.char.yPosition)
+        self.frame:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", self.db.char.xPosition, self.db.char.yPosition)
     end
 
 end
 
 function TinyCasterStats:InitializeFrame()
-    self.tcsframe:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", self.db.char.xPosition, self.db.char.yPosition)
+    self.frame:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", self.db.char.xPosition, self.db.char.yPosition)
     local font = media:Fetch("font", self.db.char.Font)
     for k, fontObject in pairs(self.strings) do
         fontObject:SetFontObject(GameFontNormal)
@@ -338,11 +338,11 @@ function TinyCasterStats:OnEvent(event, arg1)
         self:UseTinyXStats()
     end
     if ((event == "PLAYER_REGEN_ENABLED") or (event == "PLAYER_ENTERING_WORLD")) then
-        self.tcsframe:SetAlpha(self.db.char.outOfCombatAlpha)
+        self.frame:SetAlpha(self.db.char.outOfCombatAlpha)
         isInFight = false
     end
     if (event == "PLAYER_REGEN_DISABLED") then
-        self.tcsframe:SetAlpha(self.db.char.inCombatAlpha)
+        self.frame:SetAlpha(self.db.char.inCombatAlpha)
         isInFight = true
     end
     if (event == "UNIT_AURA" and arg1 == "player") then

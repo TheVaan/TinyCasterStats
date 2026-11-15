@@ -34,7 +34,7 @@ function TinyCasterStats:Options()
                 type = "execute",
                 func = function()
                         self.db.char.FrameHide = false
-                        self.tcsframe:ClearAllPoints() self.tcsframe:SetPoint("CENTER", UIParent, "CENTER")
+                        self.frame:ClearAllPoints() self.frame:SetPoint("CENTER", UIParent, "CENTER")
                     end,
                 disabled = function() return InCombatLockdown() end,
                 order = 1
@@ -410,7 +410,7 @@ function TinyCasterStats:Options()
                         get = function() return self.db.char.outOfCombatAlpha end,
                         set = function(info, newValue)
                             self.db.char.outOfCombatAlpha = newValue
-                            self.tcsframe:SetAlpha(self.db.char.outOfCombatAlpha)
+                            self.frame:SetAlpha(self.db.char.outOfCombatAlpha)
                         end,
                         disabled = function() return InCombatLockdown() or self.db.char.FrameHide end,
                         order = 1
@@ -427,7 +427,7 @@ function TinyCasterStats:Options()
                         get = function() return self.db.char.inCombatAlpha end,
                         set = function(info, newValue)
                             self.db.char.inCombatAlpha = newValue
-                            self.tcsframe:SetAlpha(self.db.char.inCombatAlpha)
+                            self.frame:SetAlpha(self.db.char.inCombatAlpha)
                         end,
                         disabled = function() return InCombatLockdown() or self.db.char.FrameHide end,
                         order = 2
