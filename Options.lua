@@ -106,6 +106,7 @@ function TinyCasterStats:Options()
                         order = 4,
                     },
                     haste = {
+                        hidden = function() return not Compat.HasHasteRating() end,
                         name = SPELL_HASTE,
                         desc = SPELL_HASTE.." "..show.."/"..hide.."\n"..L["(Only rating or percentage display possible!)"],
                         width = 'double',
@@ -145,13 +146,17 @@ function TinyCasterStats:Options()
                         desc = L["Percent Haste"].." "..show.."/"..hide.."\n"..L["(Only rating or percentage display possible!)"],
                         width = 'full',
                         type = 'toggle',
-                        get = function() return self.db.char.Style.HastePerc end,
+                        -- without haste rating (WoW Forever) the rating setting shows the percentage
+                        get = function() return self.db.char.Style.HastePerc or (self.db.char.Style.Haste and not Compat.HasHasteRating()) end,
                         set = function(info, value)
                             if(value) then
                                 self.db.char.Style.HastePerc = true
                                 self.db.char.Style.Haste = false
                             else
                                 self.db.char.Style.HastePerc = false
+                                if not Compat.HasHasteRating() then
+                                    self.db.char.Style.Haste = false
+                                end
                             end
                             self:Stats()
                         end,

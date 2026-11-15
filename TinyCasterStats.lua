@@ -406,6 +406,10 @@ function TinyCasterStats:Stats()
     local spelldmg = GetSpellDamage()
     local crit = string.format("%.2f",GetCrit())
     local haste, hasteperc = GetHaste()
+    -- WoW Forever has no haste rating: "Haste" then shows the percentage
+    local hasHasteRating = TinyCasterStats.Compat.HasHasteRating()
+    local showHaste = style.Haste and hasHasteRating
+    local showHastePerc = style.HastePerc or (style.Haste and not hasHasteRating)
     local mastery = TinyCasterStats.Compat.GetMastery()
     if mastery then
         mastery = string.format("%.2f", tonumber(mastery))
@@ -443,7 +447,9 @@ function TinyCasterStats:Stats()
             self.db.char[spec].HighestHaste = haste
             self.db.char[spec].HighestHastePerc = hasteperc
             if (self.db.char.RecordMsg == true) then
-                DEFAULT_CHAT_FRAME:AddMessage(recordBroken..SPELL_HASTE..": |c00ffef00"..self.db.char[spec].HighestHaste.."|r")
+                if hasHasteRating then
+                    DEFAULT_CHAT_FRAME:AddMessage(recordBroken..SPELL_HASTE..": |c00ffef00"..self.db.char[spec].HighestHaste.."|r")
+                end
                 DEFAULT_CHAT_FRAME:AddMessage(recordBroken..L["Percent Haste"]..": |c00ffef00"..self.db.char[spec].HighestHastePerc.."%|r")
                 recordIsBroken = true
             end
@@ -522,7 +528,7 @@ function TinyCasterStats:Stats()
         self.strings.spString:SetText("")
         self.strings.spRecordString:SetText("")
     end
-    if (style.Haste) then
+    if (showHaste) then
         local hasteTempString = ""
         local hasteRecordTempString = ""
         ldbString = ldbString..HexColor("haste")
@@ -551,11 +557,11 @@ function TinyCasterStats:Stats()
         end
         self.strings.hasteString:SetText(hasteTempString)
         self.strings.hasteRecordString:SetText(hasteRecordTempString)
-    elseif (not style.HastePerc) then
+    elseif (not showHastePerc) then
         self.strings.hasteString:SetText("")
         self.strings.hasteRecordString:SetText("")
     end
-    if (style.HastePerc) then
+    if (showHastePerc) then
         local hasteTempString = ""
         local hasteRecordTempString = ""
         ldbString = ldbString..HexColor("haste")
@@ -584,7 +590,7 @@ function TinyCasterStats:Stats()
         end
         self.strings.hasteString:SetText(hasteTempString)
         self.strings.hasteRecordString:SetText(hasteRecordTempString)
-    elseif (not style.Haste) then
+    elseif (not showHaste) then
         self.strings.hasteString:SetText("")
         self.strings.hasteRecordString:SetText("")
     end
