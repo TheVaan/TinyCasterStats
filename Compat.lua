@@ -221,6 +221,46 @@ function Compat.HasHasteRating()
     return WoWVersion ~= "FOREVER"
 end
 
+function Compat.HasFiveSecondRule()
+    -- Classic Era, TBC, Wrath and WoW Forever: spending mana on a spell
+    -- interrupts the spirit regeneration for 5 seconds. The other clients
+    -- switch on combat.
+    return WoWVersion == "CLASSIC" or WoWVersion == "TBC_CLASSIC"
+        or WoWVersion == "WRATH_CLASSIC" or WoWVersion == "FOREVER"
+end
+
+-- True if the value is secret and must not be compared or calculated with
+function Compat.IsSecret(value)
+    return issecretvalue(value) and true or false
+end
+
+-- Current mana of the player, nil while it is unreadable (secret value)
+function Compat.GetPlayerMana()
+    return SafeCall(UnitPower, "player", 0)
+end
+
+-- True if the spell has a mana cost. Used while the mana itself is
+-- unreadable; an unreadable cost counts as a mana cost.
+function Compat.SpellCostsMana(spellID)
+    if issecretvalue(spellID) then
+        return true
+    end
+    local costs = SafeCall((C_Spell and C_Spell.GetSpellPowerCost) or GetSpellPowerCost, spellID)
+    if type(costs) ~= "table" then
+        return false
+    end
+    for _, info in pairs(costs) do
+        local powerType, cost = info.type, info.cost
+        if issecretvalue(powerType) or issecretvalue(cost) then
+            return true
+        end
+        if powerType == 0 and (cost or 0) > 0 then
+            return true
+        end
+    end
+    return false
+end
+
 function Compat.HasVersatility()
     -- WoW Forever has no versatility
     return WoWVersion == "RETAIL"
